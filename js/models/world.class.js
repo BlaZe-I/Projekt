@@ -1,7 +1,7 @@
 class World {
 
     character = new Character();
-level = level1;
+    level = level1;
     canvas;
     ctx;
     camera_x = -100;
@@ -12,6 +12,7 @@ level = level1;
         this.keyboard = keyboard;
         this.draw();
         this.setWordl();
+        this.checkCollisions();
     }
 
 
@@ -19,7 +20,16 @@ level = level1;
         this.character.world = this;
     }
 
+checkCollisions(){
+    setInterval(() => {
+        this.level.enemis.forEach( (enemy)  =>{
+        if (this.character.itsColliding(enemy)){
+this.character.height();
 
+        }
+        });
+    }, 100);
+}
 
 
     draw() {
@@ -56,15 +66,27 @@ level = level1;
 
     addToMap(mo) {
         if (mo.otherDirection) {
-            this.ctx.save();
-            this.ctx.translate(mo.width, 0);
-            this.ctx.scale(-1, 1);
-            mo.x = mo.x * -1;
+            this.flipImage(mo);
         }
-        this.ctx.drawImage(mo.img, mo.x, mo.y, mo.height, mo.width);
+        mo.draw(this.ctx);
+
+
+        mo.drawFrame(this.ctx);
+
         if (mo.otherDirection) {
+this.flipImageBack(mo);
+        }
+    }
+
+    flipImage(mo) {
+        this.ctx.save();
+        this.ctx.translate(mo.width, 0);
+        this.ctx.scale(-1, 1);
+        mo.x = mo.x * -1;
+    }
+
+    flipImageBack(mo){
             mo.x = mo.x * -1;
             this.ctx.restore();
-        }
     }
 }
