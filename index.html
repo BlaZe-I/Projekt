@@ -6,14 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Polo Loco</title>
     
+    <script src="js/models/drawable-object.class.js"></script>
     <script src="js/models/moveable.object.class.js"></script>
+
+    
     <script src="js/models/chicken.class.js"></script>
     <script src="js/cloud.class.js"></script>
     <script src="js/models/character.class.js"></script>
+    <script src="js/models/status-bar.class.js"></script>
+    <script src="js/models/inventory-bar.class.js"></script>
+    <script src="js/models/coin.class.js"></script>
+    <script src="js/models/bottle.class.js"></script>
+    <script src="js/models/sound-manager.class.js"></script>
     <script src="js/models/world.class.js"></script>
     <script src="js/background.objekt.js"></script>
     <script src="js/models/keyboard.class.js"></script>
     <script src="js/models/level.class.js"></script>
+    <script src="js/models/throwable-object.class.js"></script>
     <script src="js/models/endbos.class.js"></script>
     <script src="js/models/levels/level1.js"></script>
     
@@ -25,9 +34,24 @@
 
     <h1>Pollo Loco</h1>
 
-    <canvas id="canvas" width="720" height="480">
-
-    </canvas>
+    <div id="gameContainer">
+        <div id="gameArea">
+            <canvas id="canvas" width="720" height="480"></canvas>
+            <div id="startScreen" class="screen">
+                <img src="img_pollo_locco/img/9_intro_outro_screens/start/startscreen_1.png" alt="Pollo Loco">
+                <button onclick="startGame()">Spiel starten</button>
+            </div>
+            <div id="endScreen" class="screen" hidden>
+                <img id="endImage" alt="Spielende">
+                <button onclick="startGame()">Nochmal spielen</button>
+            </div>
+        </div>
+        <div id="gameControls">
+            <span>A / D: Laufen · Leertaste: Springen · C: Flasche werfen</span>
+            <button onclick="fullscreen()">Vollbild</button>
+            <button id="soundButton" onclick="toggleSound()">Ton aus</button>
+        </div>
+    </div>
 
 </body>
 

@@ -17,13 +17,19 @@ class Chicken extends MoveableObject {
         this.animate();
     }
 
+    die() {
+        this.energy = 0;
+        this.stopIntervals();
+        this.loadImage('img_pollo_locco/img/3_enemies_chicken/chicken_normal/2_dead/dead.png');
+    }
+
     animate() {
 
-         setInterval(() => {
+         this.startInterval(() => {
             this.moveLeft();
         }, 5000 / 120);
         
-        setInterval(() => {
+        this.startInterval(() => {
 this.playAnimation(this.IMAGES_Walking);
 
         }, 100);

@@ -40,6 +40,8 @@ class Character extends MoveableObject {
     ]
 
     world;
+    coins = 0;
+    bottles = 0;
     currentImage = 0;
     constructor() {
         super().loadImage('img_pollo_locco/img/2_character_pepe/2_walk/W-21.png');
@@ -56,20 +58,22 @@ class Character extends MoveableObject {
     animate() {
 
 
-        setInterval(() => {
+        this.startInterval(() => {
+            if (this.isDead()) return;
             if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
                 this.moveRight();
                 this.otherDirection = false;
             }
         }, 1000 / 60);
 
-        setInterval(() => {
+        this.startInterval(() => {
+            if (this.isDead()) return;
             if (this.world.keyboard.LEFT && this.x > 0) {
                 this.moveLeft();
                 this.otherDirection = true;
             }
 
-            if (this.world.keyboard.SPACE && !this.isAboveGround()) {
+            if (this.world.keyboard.SPACE && !this.isAboveGround() && this.speedY <= 0) {
                 this.jump();
             }
 
@@ -79,7 +83,7 @@ class Character extends MoveableObject {
 
 
 
-        setInterval(() => {
+        this.startInterval(() => {
 
             if (this.isDead()) {
                 this.playAnimation(this.IMAGES_DEAD);
@@ -94,6 +98,8 @@ class Character extends MoveableObject {
 
                     this.playAnimation(this.IMAGES_Walking);
 
+                } else {
+                    this.img = this.imageCache[this.IMAGES_Walking[0]];
                 }
             }
         }, 100);
@@ -101,6 +107,7 @@ class Character extends MoveableObject {
 
     jump() {
         this.speedY = 24;
+        this.world.sounds.play("jump");
 
     }
 

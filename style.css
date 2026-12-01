@@ -7,3 +7,79 @@ body{
 canvas{
     background-color: bisque;
 }
+
+#gameContainer {
+    width: 720px;
+    max-width: 100%;
+}
+
+#gameArea {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.screen[hidden] {
+    display: none;
+}
+
+.screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#startScreen img {
+    object-fit: fill;
+}
+
+.screen button {
+    position: absolute;
+    bottom: 20px;
+    padding: 10px 24px;
+    font-size: 20px;
+    cursor: pointer;
+    background: bisque;
+    border: 1px solid black;
+    border-radius: 6px;
+}
+
+#gameControls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#gameContainer:fullscreen {
+    background: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+}
+
+#gameContainer:fullscreen #gameArea {
+    width: min(100vw, calc((100vh - 60px) * 1.5));
+}
